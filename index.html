@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>150+ AI Prompt Pack for Developers — Production Grade</title>
+<meta name="description" content="150+ battle-tested, production-grade AI prompts for developers. Code generation, debugging, system design, security, DevOps, and more. One-time purchase, instant download."/>
+<meta property="og:title" content="150+ AI Prompt Pack for Developers"/>
+<meta property="og:description" content="Stop writing prompts from scratch. 150+ production-grade AI prompts across 10 categories. $27 one-time."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --bg:       #05050d;
+  --bg2:      #0a0a16;
+  --card:     #0f0f1e;
+  --card2:    #141428;
+  --border:   #1e1e38;
+  --border2:  #2a2a4a;
+  --indigo:   #6366f1;
+  --cyan:     #06b6d4;
+  --green:    #10b981;
+  --yellow:   #f59e0b;
+  --white:    #f0f0ff;
+  --gray:     #8888aa;
+  --gray2:    #5555777;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* custom cursor */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--indigo);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform .15s ease;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(99,102,241,.4);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: transform .35s ease, width .2s, height .2s;
+}
+
+/* noise overlay */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9997; opacity:.6;
+}
+
+/* grid bg */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(99,102,241,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events:none; z-index:0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(5,5,13,.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px; font-weight: 700;
+  color: var(--white);
+  letter-spacing: .05em;
+}
+.nav-logo span { color: var(--indigo); }
+.nav-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--green);
+  border: 1px solid rgba(16,185,129,.3);
+  padding: 4px 12px; border-radius: 20px;
+  background: rgba(16,185,129,.06);
+  animation: pulse-badge 2s infinite;
+}
+@keyframes pulse-badge {
+  0%,100%{opacity:1} 50%{opacity:.6}
+}
+.nav-cta {
+  background: var(--indigo);
+  color: #fff; font-size: 13px; font-weight: 600;
+  padding: 8px 20px; border-radius: 8px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.nav-cta:hover { background: #5254cc; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 24px 80px;
+  position: relative; z-index:1;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid rgba(6,182,212,.2);
+  background: rgba(6,182,212,.05);
+  padding: 6px 16px; border-radius: 20px;
+  margin-bottom: 28px;
+  animation: fadeUp .6s ease both;
+}
+
+.hero-title {
+  font-size: clamp(42px, 7vw, 86px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -.02em;
+  max-width: 900px;
+  animation: fadeUp .6s .1s ease both;
+}
+.hero-title .hl {
+  background: linear-gradient(135deg, var(--indigo), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .hl2 {
+  background: linear-gradient(135deg, var(--cyan), var(--green));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  margin-top: 24px;
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--gray);
+  max-width: 600px;
+  line-height: 1.6;
+  font-weight: 400;
+  animation: fadeUp .6s .2s ease both;
+}
+
+.hero-stats {
+  display: flex; gap: 40px;
+  margin-top: 48px;
+  animation: fadeUp .6s .3s ease both;
+  flex-wrap: wrap; justify-content: center;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 28px; font-weight: 700;
+  color: var(--white);
+  display: block;
+}
+.stat-label {
+  font-size: 12px; color: var(--gray);
+  margin-top: 4px; display: block;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+
+.hero-ctas {
+  display: flex; gap: 14px;
+  margin-top: 48px;
+  animation: fadeUp .6s .4s ease both;
+  flex-wrap: wrap; justify-content: center;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--indigo);
+  color: #fff; font-size: 16px; font-weight: 700;
+  padding: 16px 32px; border-radius: 12px;
+  text-decoration: none;
+  transition: all .25s;
+  border: 1px solid rgba(255,255,255,.1);
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,.1), transparent);
+  opacity:0; transition: opacity .2s;
+}
+.btn-primary:hover::before { opacity:1; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,102,241,.4); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--white); font-size: 16px; font-weight: 600;
+  padding: 16px 32px; border-radius: 12px;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: all .25s;
+}
+.btn-secondary:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(6,182,212,.15);
+}
+
+.hero-note {
+  margin-top: 20px;
+  font-size: 13px; color: var(--gray);
+  animation: fadeUp .6s .5s ease both;
+}
+.hero-note span { color: var(--green); }
+
+/* glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none; z-index:0;
+}
+.orb1 {
+  width: 500px; height: 500px;
+  background: rgba(99,102,241,.12);
+  top: -100px; left: -150px;
+  animation: orb-float 8s ease-in-out infinite;
+}
+.orb2 {
+  width: 400px; height: 400px;
+  background: rgba(6,182,212,.08);
+  top: 200px; right: -100px;
+  animation: orb-float 10s ease-in-out infinite reverse;
+}
+.orb3 {
+  width: 300px; height: 300px;
+  background: rgba(16,185,129,.06);
+  bottom: 0; left: 30%;
+  animation: orb-float 12s ease-in-out infinite;
+}
+@keyframes orb-float {
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-30px) scale(1.05)}
+}
+
+/* ── PROBLEM SECTION ── */
+.section { padding: 100px 24px; position:relative; z-index:1; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--indigo);
+  text-transform: uppercase; letter-spacing: .2em;
+  margin-bottom: 16px; display: block;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800; line-height: 1.15;
+  letter-spacing: -.02em;
+  max-width: 700px;
+}
+.section-title .hl {
+  background: linear-gradient(135deg, var(--indigo), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; margin-top: 48px;
+}
+.problem-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all .3s;
+  position: relative; overflow: hidden;
+}
+.problem-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(239,68,68,.04), transparent);
+  opacity:0; transition:.3s;
+}
+.problem-card:hover::before { opacity:1; }
+.problem-card:hover { border-color: rgba(239,68,68,.3); transform: translateY(-4px); }
+.problem-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.problem-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.problem-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ── FEATURES ── */
+.features-section {
+  padding: 100px 24px;
+  background: linear-gradient(180deg, transparent, rgba(99,102,241,.03), transparent);
+  position: relative; z-index:1;
+}
+.features-inner { max-width: 1100px; margin: 0 auto; }
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px; margin-top: 48px;
+}
+.cat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: all .3s; cursor: default;
+}
+.cat-card:hover {
+  border-color: var(--border2);
+  background: var(--card2);
+  transform: translateX(4px);
+}
+.cat-icon {
+  font-size: 24px;
+  width: 48px; height: 48px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cat-content { flex:1; }
+.cat-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.cat-desc { font-size: 12px; color: var(--gray); line-height: 1.5; }
+.cat-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--indigo);
+  background: rgba(99,102,241,.1);
+  border: 1px solid rgba(99,102,241,.2);
+  padding: 2px 8px; border-radius: 6px;
+  margin-top: 8px; display: inline-block;
+}
+
+/* ── WHAT YOU GET ── */
+.get-section { padding: 100px 24px; position:relative; z-index:1; }
+.get-inner { max-width: 1100px; margin: 0 auto; }
+.get-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+  margin-top: 48px;
+}
+@media(max-width:768px){ .get-grid{grid-template-columns:1fr} }
+
+.get-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.get-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all .25s;
+}
+.get-item:hover { border-color: rgba(16,185,129,.3); background: var(--card2); }
+.get-check {
+  width: 22px; height: 22px;
+  background: rgba(16,185,129,.1);
+  border: 1px solid rgba(16,185,129,.3);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; margin-top: 1px;
+}
+.get-text { font-size: 14px; line-height: 1.5; color: var(--white); }
+.get-text span { color: var(--gray); font-size: 12px; display: block; margin-top: 2px; }
+
+.prompt-preview {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.preview-bar {
+  padding: 12px 16px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red{background:#ef4444} .dot.yellow{background:#f59e0b} .dot.green{background:#10b981}
+.preview-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--gray);
+  margin-left: 8px;
+}
+.preview-body { padding: 24px; }
+.preview-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--indigo);
+  margin-bottom: 6px;
+}
+.preview-name { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.preview-text { font-size: 12px; color: var(--gray); line-height: 1.7; }
+.preview-tip {
+  margin-top: 14px; padding: 10px 14px;
+  background: rgba(16,185,129,.06);
+  border: 1px solid rgba(16,185,129,.15);
+  border-radius: 8px;
+  font-size: 11px; color: var(--green); line-height: 1.5;
+}
+.preview-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--cyan);
+  background: rgba(6,182,212,.08);
+  border: 1px solid rgba(6,182,212,.2);
+  padding: 3px 10px; border-radius: 6px;
+}
+
+/* ── PRICING ── */
+.pricing-section {
+  padding: 100px 24px;
+  position: relative; z-index:1;
+}
+.pricing-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  padding: 56px 48px;
+  margin-top: 48px;
+  position: relative; overflow: hidden;
+}
+.price-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--green));
+}
+.price-badge {
+  display: inline-block;
+  background: rgba(245,158,11,.1);
+  border: 1px solid rgba(245,158,11,.3);
+  color: var(--yellow);
+  font-size: 12px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px;
+  margin-bottom: 24px;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: .05em;
+}
+.price-amount {
+  font-size: 72px; font-weight: 900;
+  line-height: 1; letter-spacing: -.04em;
+  margin-bottom: 8px;
+}
+.price-amount sup {
+  font-size: 32px; font-weight: 700;
+  vertical-align: super; margin-right: 4px;
+}
+.price-note { font-size: 14px; color: var(--gray); margin-bottom: 40px; }
+.price-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 40px; text-align: left;
+}
+@media(max-width:520px){ .price-features{grid-template-columns:1fr} }
+.pf-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--gray);
+}
+.pf-item::before { content:'✓'; color: var(--green); font-weight:700; font-size: 14px; flex-shrink:0; }
+
+.price-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+.btn-kofi {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #ff5e5b;
+  color: #fff; font-size: 15px; font-weight: 700;
+  padding: 15px 28px; border-radius: 12px;
+  text-decoration: none;
+  transition: all .25s;
+}
+.btn-kofi:hover { background: #e04e4b; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,94,91,.3); }
+
+.money-back {
+  margin-top: 24px;
+  font-size: 13px; color: var(--gray);
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+
+/* ── FAQ ── */
+.faq-section { padding: 100px 24px; position:relative; z-index:1; }
+.faq-inner { max-width: 700px; margin: 0 auto; }
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 20px 24px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  user-select: none;
+  transition: color .2s;
+}
+.faq-q:hover { color: var(--indigo); }
+.faq-icon { font-size: 18px; color: var(--indigo); transition: transform .3s; flex-shrink:0; }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, padding .3s;
+  font-size: 14px; color: var(--gray); line-height: 1.7;
+  padding: 0 24px;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+  position: relative; z-index:1;
+}
+.footer-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; font-weight: 700; margin-bottom: 12px;
+}
+.footer-logo span { color: var(--indigo); }
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 16px; flex-wrap:wrap; }
+.footer-links a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-copy { font-size: 12px; color: #444460; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity:1; transform: translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--indigo); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  nav { padding: 14px 20px; }
+  .nav-badge { display: none; }
+  .price-card { padding: 36px 24px; }
+  .price-amount { font-size: 56px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dev<span>Prompts</span>.io</div>
+  <div class="nav-badge">● LIVE — Instant Download</div>
+  <a href="https://genvia.lemonsqueezy.com/checkout/buy/3b25bc78-c0d9-4125-8287-792266f4ca45" class="nav-cta" target="_blank">Get Pack — $27</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-eyebrow">150+ Production-Grade Prompts</div>
+
+  <h1 class="hero-title">
+    Stop Writing<br/>
+    <span class="hl">AI Prompts</span><br/>
+    From Scratch
+  </h1>
+
+  <p class="hero-sub">
+    Every developer wastes hours crafting the same prompts over and over.
+    This pack gives you <strong style="color:var(--white)">150+ battle-tested prompts</strong>
+    across 10 critical categories — ready to copy, paste, and ship.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">150+</span>
+      <span class="stat-label">Prompts</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10</span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">$27</span>
+      <span class="stat-label">One-time</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Projects</span>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="https://genvia.lemonsqueezy.com/checkout/buy/3b25bc78-c0d9-4125-8287-792266f4ca45"
+       class="btn-primary" target="_blank">
+      🍋 Buy on Lemon Squeezy — $27
+    </a>
+    <a href="https://ko-fi.com/s/e73617c4f2"
+       class="btn-secondary" target="_blank">
+      💛 Buy on Ko-fi
+    </a>
+  </div>
+
+  <p class="hero-note">
+    <span>✓ Instant PDF delivery</span> &nbsp;·&nbsp;
+    <span>✓ One-time payment</span> &nbsp;·&nbsp;
+    <span>✓ Use on every project</span>
+  </p>
+</section>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <span class="section-tag reveal">The Problem</span>
+    <h2 class="section-title reveal">
+      Every developer faces the<br/>
+      <span class="hl">same frustrations</span>
+    </h2>
+
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <span class="problem-icon">⏱️</span>
+        <div class="problem-title">Wasting time on prompt iteration</div>
+        <div class="problem-desc">You spend 30 minutes crafting a prompt only to get a mediocre result. Then you refine. Then again. Time gone.</div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-icon">🔁</span>
+        <div class="problem-title">Rewriting the same prompts</div>
+        <div class="problem-desc">Every new project means starting from scratch. REST API prompt. Auth prompt. Docker prompt. The same ones, every time.</div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-icon">📉</span>
+        <div class="problem-title">Generic AI outputs</div>
+        <div class="problem-desc">Vague prompts get vague code. Without specific instructions, AI gives you hello-world quality, not production quality.</div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-icon">🧠</span>
+        <div class="problem-title">Forgetting what worked</div>
+        <div class="problem-desc">You finally nailed a great prompt last month. Now you can't remember it. It's lost in some old chat history.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-inner">
+    <span class="section-tag reveal">What's Inside</span>
+    <h2 class="section-title reveal">
+      10 categories covering<br/>
+      <span class="hl">every part of your stack</span>
+    </h2>
+
+    <div class="categories-grid">
+      <div class="cat-card reveal">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-content">
+          <div class="cat-name">Code Generation</div>
+          <div class="cat-desc">REST APIs, CRUD modules, auth systems, CLI tools, TypeScript types, database schemas</div>
+          <span class="cat-count">15 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">🐛</div>
+        <div class="cat-content">
+          <div class="cat-name">Debugging & Code Review</div>
+          <div class="cat-desc">Deep error diagnosis, production code review, query optimization, memory leak detection, security audit</div>
+          <span class="cat-count">5 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">🏗️</div>
+        <div class="cat-content">
+          <div class="cat-name">System Design</div>
+          <div class="cat-desc">Scalable architectures, database selection, real-time systems, microservices, event-driven design</div>
+          <span class="cat-count">5 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-content">
+          <div class="cat-name">Performance Optimization</div>
+          <div class="cat-desc">React performance audit, Node.js API profiling, Redis caching strategy, bundle size reduction</div>
+          <span class="cat-count">4 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">🔐</div>
+        <div class="cat-content">
+          <div class="cat-name">Security</div>
+          <div class="cat-desc">Rate limiting systems, JWT hardening, env variable validation, input sanitization middleware</div>
+          <span class="cat-count">4 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">🧪</div>
+        <div class="cat-content">
+          <div class="cat-name">Testing</div>
+          <div class="cat-desc">Unit test suites, integration tests, test data factories, full CI/CD pipeline with GitHub Actions</div>
+          <span class="cat-count">4 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">📝</div>
+        <div class="cat-content">
+          <div class="cat-name">Documentation</div>
+          <div class="cat-desc">OpenAPI specs, professional READMEs, Architecture Decision Records, complex code documentation</div>
+          <span class="cat-count">4 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">🚀</div>
+        <div class="cat-content">
+          <div class="cat-name">DevOps & Deployment</div>
+          <div class="cat-desc">Production Dockerfiles, GitHub Actions pipelines, Kubernetes manifests, observability stack, zero-downtime migrations</div>
+          <span class="cat-count">5 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">💡</div>
+        <div class="cat-content">
+          <div class="cat-name">AI-Powered Features</div>
+          <div class="cat-desc">OpenAI/Claude integration, RAG systems, AI agents with tool use, prompt engineering, code review bots</div>
+          <span class="cat-count">5 prompts</span>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-icon">💼</div>
+        <div class="cat-content">
+          <div class="cat-name">Freelance & Business</div>
+          <div class="cat-desc">Client proposals, technical specs, time estimates, SaaS terms of service, client communication templates</div>
+          <span class="cat-count">5 prompts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="get-section">
+  <div class="get-inner">
+    <span class="section-tag reveal">What You Get</span>
+    <h2 class="section-title reveal">
+      Not just prompts —<br/>
+      <span class="hl">a complete system</span>
+    </h2>
+
+    <div class="get-grid">
+      <ul class="get-list">
+        <li class="get-item reveal">
+          <div class="get-check">✓</div>
+          <div class="get-text">
+            150+ detailed prompts
+            <span>Each with step-by-step AI instructions — not vague one-liners</span>
+          </div>
+        </li>
+        <li class="get-item reveal">
+          <div class="get-check">✓</div>
+          <div class="get-text">
+            Real example inputs for every prompt
+            <span>See exactly what to type, not just what the output looks like</span>
+          </div>
+        </li>
+        <li class="get-item reveal">
+          <div class="get-check">✓</div>
+          <div class="get-text">
+            Pro tips from production experience
+            <span>Hard-won lessons about what works and what blows up in prod</span>
+          </div>
+        </li>
+        <li class="get-item reveal">
+          <div class="get-check">✓</div>
+          <div class="get-text">
+            Works with ChatGPT, Claude, Gemini
+            <span>Not locked to one AI — use with any model you prefer</span>
+          </div>
+        </li>
+        <li class="get-item reveal">
+          <div class="get-check">✓</div>
+          <div class="get-text">
+            Instant PDF download
+            <span>No accounts, no subscriptions, no waiting. Yours forever.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="prompt-preview reveal">
+        <div class="preview-bar">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="preview-title">prompt-preview.txt</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-num">#007 · SECURITY</div>
+          <div class="preview-name">Build a complete authentication system</div>
+          <div class="preview-text">
+            Create a complete, security-hardened auth system for [framework]. Include:
+            (1) Registration with bcrypt (cost 12), email verification, welcome email trigger,
+            (2) Login with rate limiting 5 attempts/15min per IP, short-lived access token (15min)
+            + refresh token (30 days) in httpOnly cookie,
+            (3) Refresh token rotation — detect reuse attacks and revoke ALL sessions,
+            (4) Forgot password with 1-hour single-use token,
+            (5) OAuth — Google & GitHub with account linking,
+            (6) 2FA with TOTP, QR code, and 10 backup codes...
+          </div>
+          <div class="preview-tip">
+            💡 Pro tip: Never implement your own JWT signing. Ask Claude to add a security.md documenting all auth decisions for your team.
+          </div>
+          <span class="preview-tag">Next.js 14 + NextAuth v5 + Prisma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <span class="section-tag reveal">Pricing</span>
+    <h2 class="section-title reveal" style="margin:0 auto;text-align:center;max-width:100%">
+      One price.<br/><span class="hl">Use forever.</span>
+    </h2>
+
+    <div class="price-card reveal">
+      <div class="price-badge">⚡ ONE-TIME PURCHASE</div>
+      <div class="price-amount"><sup>$</sup>27</div>
+      <div class="price-note">No subscription. No renewal. Pay once, use on every project forever.</div>
+
+      <div class="price-features">
+        <div class="pf-item">150+ production-grade prompts</div>
+        <div class="pf-item">10 developer categories</div>
+        <div class="pf-item">Real example inputs included</div>
+        <div class="pf-item">Pro tips per prompt</div>
+        <div class="pf-item">Works with any AI model</div>
+        <div class="pf-item">Instant PDF download</div>
+        <div class="pf-item">Personal & commercial use</div>
+        <div class="pf-item">Free future updates</div>
+      </div>
+
+      <div class="price-ctas">
+        <a href="https://genvia.lemonsqueezy.com/checkout/buy/3b25bc78-c0d9-4125-8287-792266f4ca45"
+           class="btn-primary" target="_blank" style="font-size:15px">
+          🍋 Buy on Lemon Squeezy
+        </a>
+        <a href="https://ko-fi.com/s/e73617c4f2"
+           class="btn-kofi" target="_blank">
+          💛 Buy on Ko-fi
+        </a>
+      </div>
+
+      <p class="money-back">
+        🔒 Secure checkout &nbsp;·&nbsp; Instant delivery &nbsp;·&nbsp; Support at ko-fi.com/genvia
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <span class="section-tag reveal">FAQ</span>
+    <h2 class="section-title reveal">Common questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q">What AI tools do these prompts work with? <span class="faq-icon">+</span></div>
+        <div class="faq-a">All of them. ChatGPT (GPT-4o), Claude (Sonnet/Opus), Gemini, Copilot, Cursor, and any other AI assistant. The prompts are model-agnostic — just copy, paste, and replace the brackets with your context.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">I'm a junior developer — is this for me? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Absolutely. In fact, junior developers get the most value because these prompts encode senior-level thinking. Each prompt tells the AI exactly what a senior engineer would ask for — security considerations, edge cases, production patterns — even if you don't know to ask for them yourself.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">How is this different from free prompts online? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Free prompts are generic and vague: "write me a REST API." These prompts are production-grade specifications: 10-point detailed instructions that get you code you can actually ship. Each prompt took hours of iteration to get right. You're paying for that work so you don't have to do it yourself.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Do I get updates if new prompts are added? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes. Every buyer gets free access to all future versions of the pack. When Volume 2 drops, existing buyers get it for free. Support at ko-fi.com/genvia to request specific categories for the next version.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">What format is the download? <span class="faq-icon">+</span></div>
+        <div class="faq-a">A beautifully formatted PDF with dark theme design. Easy to search, reference on a second monitor while coding, or print. Delivered instantly to your email after purchase — no accounts required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dev<span>Prompts</span>.io</div>
+  <div class="footer-links">
+    <a href="https://genvia.lemonsqueezy.com/checkout/buy/3b25bc78-c0d9-4125-8287-792266f4ca45" target="_blank">Buy on Lemon Squeezy</a>
+    <a href="https://ko-fi.com/s/e73617c4f2" target="_blank">Buy on Ko-fi</a>
+    <a href="https://ko-fi.com/genvia" target="_blank">Support & Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 DevPrompts. Personal & commercial use license included.</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx-5}px, ${my-5}px)`;
+});
+function animRing(){
+  rx += (mx-rx-18)*.12;
+  ry += (my-ry-18)*.12;
+  ring.style.transform = `translate(${rx}px, ${ry}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter',()=>{ cursor.style.transform += ' scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=> e.target.classList.add('visible'), i*60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
